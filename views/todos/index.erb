@@ -12,6 +12,9 @@
       <form action="/todos/<%= todo["id"] %>/delete" method="post">
         <button type="submit">DELETE TODO</button>
       </form>
+      <form action="/todos/<%= todo["id"] %>/edit" method="get">
+        <button type="submit">REDIGERA TODO</button>
+      </form>
       <br>
     </li>
   <% end %>

@@ -13,8 +13,10 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
-        erb(:'todos/index')
+    get '/' do
+      @todos = db.execute("SELECT * from todos")
+      ap @todos
+      erb(:'todos/index')
     end
 
 end

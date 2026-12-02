@@ -1,1 +1,11 @@
-<img src="/img/glhf.png">
+<%# <img src="/img/glhf.png"> %>
+
+<h1>alla todos</h1>
+
+<ul>
+  <% @todos.each do |todo| %>
+    <li>
+      <h2><%= todo["name"] %></h2>
+    </li>
+  <% end %>
+</ul>

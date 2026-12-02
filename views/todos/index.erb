@@ -8,9 +8,13 @@
       <a href="/todos/<%= todo["id"]%>">
         <%= todo["name"] %>
       </a>
+
+      <form action="/todos/<%= todo["id"] %>/delete" method="post">
+        <button type="submit">DELETE TODO</button>
+      </form>
+      <br>
     </li>
   <% end %>
-  <br>
   <li>
     <a href="todos/new">NY FRUKT</a>
   </li>

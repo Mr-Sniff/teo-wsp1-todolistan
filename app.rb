@@ -19,6 +19,7 @@ class App < Sinatra::Base
     erb(:'todos/index')
   end
 
+
   post '/todo' do
     ap params
     name = params["todo_name"]
@@ -36,6 +37,11 @@ class App < Sinatra::Base
     @todo = db.execute('SELECT * FROM todos WHERE id=?',id).first
     ap @todo
     erb(:"todos/show")
+  end
+
+  post '/todos/:id/delete' do | id |
+    db.execute("DELETE FROM todos WHERE id =?", id)
+    redirect("/todos")
   end
   
 

@@ -19,6 +19,15 @@ class App < Sinatra::Base
     erb(:'todos/index')
   end
 
+  post '/todo' do
+    ap params
+    name = params["todo_name"]
+    desc = params["todo_description"]
+    db.execute("INSERT INTO todos (name, description, completed) VALUES (?, ?, ?)", [name, desc, 0])
+    redirect('/todos')
+
+  end
+
   get '/todos/new' do
     erb :"todos/new"
   end

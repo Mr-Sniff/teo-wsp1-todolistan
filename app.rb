@@ -45,6 +45,7 @@ class App < Sinatra::Base
     erb :"todos/edit"
   end
 
+
   post "/todos/:id/update" do | id |
     name = params["todo_name"]
     desc = params["todo_description"]
@@ -55,10 +56,19 @@ class App < Sinatra::Base
     redirect("/todos")
   end
 
+  post '/todos/:id/check' do |id|
+    value = params["todo_completed"]
+    if value == nil
+      value = 0
+    end
+    ap value
+    db.execute("UPDATE todos
+      SET completed =? WHERE id =?", [value, id])
+    redirect('/todos')
+  end
+
   post '/todos/:id/delete' do | id |
     db.execute("DELETE FROM todos WHERE id =?", id)
     redirect("/todos")
   end
-  
-
 end

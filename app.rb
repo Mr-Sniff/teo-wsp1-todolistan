@@ -15,8 +15,15 @@ class App < Sinatra::Base
 
   get '/todos' do
     @todos = db.execute("SELECT * from todos")
+    @categories = db.execute("SELECT * from categories")
     ap @todos
     erb(:'todos/index')
+  end
+
+  get '/todos/category_view/:id' do |id|
+    @category = db.execute("SELECT * FROM categories WHERE id =?", id).first
+    @todos = db.execute("SELECT * FROM todos WHERE category_id =?", id)
+    erb(:'todos/category_view')
   end
 
 

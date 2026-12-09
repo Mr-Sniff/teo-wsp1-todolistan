@@ -3,6 +3,17 @@
 <h1>alla todos</h1>
 
 <ul>
+  kategorier
+  <br>
+  <% @categories.each do |category| %>
+    <a href="/todos/category_view/<%= category["id"] %>">
+      <%= category["id"] %>.
+      <%= category["name"] %>
+    </a>
+    <br>
+  <% end %>
+  <br>
+  todos
   <% @todos.each do |todo| %>
     <li>
       <a href="/todos/<%= todo["id"]%>">
@@ -18,16 +29,18 @@
         <input type="submit" value="Uppdatera">
       </form>
 
-      <form action="/todos/<%= todo["id"] %>/delete" method="post">
-        <button type="submit">DELETE</button>
-      </form>
       <form action="/todos/<%= todo["id"] %>/edit" method="get">
         <button type="submit">REDIGERA</button>
+      </form>
+      <form action="/todos/<%= todo["id"] %>/delete" method="post">
+        <button type="submit">DELETE</button>
       </form>
       <br>
     </li>
   <% end %>
   <li>
-    <a href="todos/new">NY FRUKT</a>
+    <form action="/todos/new" method="get">
+      <button>NY</button>
+    </form>
   </li>
 </ul>

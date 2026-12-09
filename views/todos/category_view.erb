@@ -1,0 +1,19 @@
+<h2>Mer info om:
+  <%= @category["name"] %>
+</h2>
+<%= @category["description"] %>
+<ul>
+  <% @todos.each do |todo| %>
+    <li>
+      <a href="/todos/<%= todo["id"]%>">
+        <%= todo["name"] %>
+      </a>
+      <form action="/todos/<%=todo["id"]%>/edit" method="get">
+        <input type="submit" value="ändra">
+      </form>
+      <form action="/todos/<%=todo["id"]%>/delete" method="post">
+        <input type="submit" value="Ta bort">
+      </form>
+    </li>
+  <% end %>
+</ul>

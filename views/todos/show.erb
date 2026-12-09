@@ -4,3 +4,20 @@
 <h3>
   <%= @todo["description"] %>
 </h3>
+
+<form action="/todos/<%= @todo["id"] %>/check" method="post">
+  <input
+    type="checkbox"
+    name="todo_completed"
+    value="1"
+    <%= "checked" if @todo["completed"] == 1 %>
+  >
+  <input type="submit" value="Uppdatera">
+</form>
+
+<form action="/todos/<%= @todo["id"] %>/edit" method="get">
+  <button type="submit">REDIGERA</button>
+</form>
+<form action="/todos/<%= @todo["id"] %>/delete" method="post">
+  <button type="submit">DELETE</button>
+</form>
